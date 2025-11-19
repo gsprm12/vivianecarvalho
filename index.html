@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Teste de Temperamento - Demo</title>
+<style>
+  :root{
+    --bg:#f7f7fa; --card:#fff; --accent:#7c3aed; --muted:#666;
+    --radius:12px;
+  }
+  body{font-family:Inter,system-ui,Arial; background:var(--bg); margin:0; padding:24px; color:#111;}
+  .container{max-width:920px;margin:0 auto;}
+  header{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+  h1{margin:0;font-size:20px}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:0 6px 20px rgba(20,20,50,0.06);padding:18px;margin-bottom:14px}
+  p.lead{color:var(--muted);margin-top:8px}
+  .q{margin-bottom:12px;padding:12px;border-radius:10px;background:#fcfcfe;border:1px solid rgba(20,20,50,0.03)}
+  .q p{margin:0 0 6px 0;font-weight:600}
+  .scale{display:flex;gap:8px;align-items:center}
+  .scale label{flex:1;text-align:center;padding:8px;border-radius:8px;background:transparent;border:1px dashed rgba(0,0,0,0.04);cursor:pointer}
+  .scale input[type="radio"]{display:none}
+  .scale input[type="radio"]:checked + label{background:linear-gradient(90deg,#f3e8ff,#eef2ff);border:1px solid rgba(124,58,237,0.12)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  button{background:var(--accent);color:#fff;border:0;padding:10px 14px;border-radius:10px;cursor:pointer}
+  button.secondary{background:transparent;color:var(--accent);border:1px solid rgba(124,58,237,0.12)}
+  .result{margin-top:14px}
+  .bars{display:grid;grid-template-columns:1fr 80px;gap:8px;align-items:center}
+  .bar{height:12px;border-radius:8px;background:#eee;overflow:hidden}
+  .bar > i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#7c3aed,#a78bfa);width:0%}
+  footer{margin-top:18px;color:var(--muted);font-size:13px}
+  @media (max-width:520px){ .scale label{font-size:12px;padding:6px} }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Teste de Temperamento — Demo</h1>
+    </header>
+
+    <div class="card">
+      <p class="lead">Responda com sinceridade: para cada afirmação, escolha de 1 (Discordo totalmente) a 5 (Concordo totalmente).</p>
+      <form id="quizForm">
+        <!-- QUESTIONS: each question has data-temp equal to one of: sanguine, choleric, melancholic, phlegmatic -->
+        <div class="q" data-temp="sanguine">
+          <p>1. Eu sou sociável e gosto de conversar com pessoas novas.</p>
+          <div class="scale">
+            <input type="radio" name="q1" id="q1-1" value="1"><label for="q1-1">1</label>
+            <input type="radio" name="q1" id="q1-2" value="2"><label for="q1-2">2</label>
+            <input type="radio" name="q1" id="q1-3" value="3"><label for="q1-3">3</label>
+            <input type="radio" name="q1" id="q1-4" value="4"><label for="q1-4">4</label>
+            <input type="radio" name="q1" id="q1-5" value="5"><label for="q1-5">5</label>
+          </div>
+        </div>
+
+        <div class="q" data-temp="choleric">
+          <p>2. Gosto de liderar projetos e tomar decisões rápidas.</p>
+          <div class="scale">
+            <input type="radio" name="q2" id="q2-1" value="1"><label for="q2-1">1</label>
+            <input type="radio" name="q2" id="q2-2" value="2"><label for="q2-2">2</label>
+            <input type="radio" name="q2" id="q2-3" value="3"><label for="q2-3">3</label>
+            <input type="radio" name="q2" id="q2-4" value="4"><label for="q2-4">4</label>
+            <input type="radio" name="q2" id="q2-5" value="5"><label for="q2-5">5</label>
+          </div>
+        </div>
+
+        <div class="q" data-temp="melancholic">
+          <p>3. Sou organizado(a), introspectivo(a) e gosto de detalhes.</p>
+          <div class="scale">
+            <input type="radio" name="q3" id="q3-1" value="1"><label for="q3-1">1</label>
+            <input type="radio" name="q3" id="q3-2" value="2"><label for="q3-2">2</label>
+            <input type="radio" name="q3" id="q3-3" value="3"><label for="q3-3">3</label>
+            <input type="radio" name="q3" id="q3-4" value="4"><label for="q3-4">4</label>
+            <input type="radio" name="q3" id="q3-5" value="5"><label for="q3-5">5</label>
+          </div>
+        </div>
+
+        <div class="q" data-temp="phlegmatic">
+          <p>4. Sou calmo(a), paciente e evito conflitos sempre que possível.</p>
+          <div class="scale">
+            <input type="radio" name="q4" id="q4-1" value="1"><label for="q4-1">1</label>
+            <input type="radio" name="q4" id="q4-2" value="2"><label for="q4-2">2</label>
+            <input type="radio" name="q4" id="q4-3" value="3"><label for="q4-3">3</label>
+            <input type="radio" name="q4" id="q4-4" value="4"><label for="q4-4">4</label>
+            <input type="radio" name="q4" id="q4-5" value="5"><label for="q4-5">5</label>
+          </div>
+        </div>
+
+        <!-- Repeats to reach 16 questions; in a real copy, edit the text to match the original -->
+        <div class="q" data-temp="sanguine">
+          <p>5. Me empolgo fácil, gosto de novidade e sou entusiasmado(a).</p>
+          <div class="scale">
+            <input type="radio" name="q5" id="q5-1" value="1"><label for="q5-1">1</label>
+            <input type="radio" name="q5" id="q5-2" value="2"><label for="q5-2">2</label>
+            <input type="radio" name="q5" id="q5-3" value="3"><label for="q5-3">3</label>
+            <input type="radio" name="q5" id="q5-4" value="4"><label for="q5-4">4</label>
+            <input type="radio" name="q5" id="q5-5" value="5"><label for="q5-5">5</label>
+          </div>
+        </div>
+
+        <div class="q" data-temp="choleric">
+          <p>6. Eu assumo responsabilidades e espero resultados rápidos.</p>
+          <div class="scale">
+            <input type="radio" name="q6" id="q6-1" value="1"><label for="q6-1">1</label>
+            <input type="radio" name="q6" id="q6-2" value="2"><label for="q6-2">2</label>
+            <input type="radio" name="q6" id="q6-3" value="3"><label for="q6-3">3</label>
+            <input type="radio" name="q6" id="q6-4" value="4"><label for="q6-4">4</label>
+            <input type="radio" name="q6" id="q6-5" value="5"><label for="q6-5">5</label>
+          </div>
+        </div>
+
+        <div class="q" data-temp="melancholic">
+          <p>7. Analiso situações com profundidade antes de agir.</p>
+          <div class="scale">
+            <input type="radio" name="q7" id="q7-1" value="1"><label for="q7-1">1</label>
+            <input type="radio" name="q7" id="q7-2" value="2"><label for="q7-2">2</label>
+            <input type="radio" name="q7" id="q7-3" value="3"><label for="q7-3">3</label>
+            <input type="radio" name="q7" id="q7-4" value="4"><label for="q7-4">4</label>
+            <input type="radio" name="q7" id="q7-5" value="5"><label for="q7-5">5</label>
+          </div>
+        </div>
+
+        <div class="q" data-temp="phlegmatic">
+          <p>8. Procuro harmonia nas relações e costumo ceder para evitar brigas.</p>
+          <div class="scale">
+            <input type="radio" name="q8" id="q8-1" value="1"><label for="q8-1">1</label>
+            <input type="radio" name="q8" id="q8-2" value="2"><label for="q8-2">2</label>
+            <input type="radio" name="q8" id="q8-3" value="3"><label for="q8-3">3</label>
+            <input type="radio" name="q8" name="q8" id="q8-4" value="4"><label for="q8-4">4</label>
+            <input type="radio" name="q8" id="q8-5" value="5"><label for="q8-5">5</label>
+          </div>
+        </div>
+
+        <div class="q" data-temp="sanguine">
+          <p>9. Eu me adapto rápido a festas e ambientes sociais.</p>
+          <div class="scale">
+            <input type="radio" name="q9" id="q9-1" value="1"><label for="q9-1">1</label>
+            <input type="radio" name="q9" id="q9-2" value="2"><label for="q9-2">2</label>
+            <input type="radio" name="q9" id="q9-3" value="3"><label for="q9-3">3</label>
+            <input type="radio" name="q9" id="q9-4" value="4"><label for="q9-4">4</label>
+            <input type="radio" name="q9" id="q9-5" value="5"><label for="q9-5">5</label>
+          </div>
+        </div>
+
+        <div class="q" data-temp="choleric">
+          <p>10. Quando quero algo, sou direto(a) e persisto até conseguir.</p>
+          <div class="scale">
+            <input type="radio" name="q10" id="q10-1" value="1"><label for="q10-1">1</label>
+            <input type="radio" name="q10" id="q10-2" value="2"><label for="q10-2">2</label>
+            <input type="radio" name="q10" id="q10-3" value="3"><label for="q10-3">3</label>
+            <input type="radio" name="q10" id="q10-4" value="4"><label for="q10-4">4</label>
+            <input type="radio" name="q10" id="q10-5" value="5"><label for="q10-5">5</label>
+          </div>
+        </div>
+
+        <div class="q" data-temp="melancholic">
+          <p>11. Sou crítico(a) comigo mesmo(a) e com padrões altos.</p>
+          <div class="scale">
+            <input type="radio" name="q11" id="q11-1" value="1"><label for="q11-1">1</label>
+            <input type="radio" name="q11" id="q11-2" value="2"><label for="q11-2">2</label>
+            <input type="radio" name="q11" id="q11-3" value="3"><label for="q11-3">3</label>
+            <input type="radio" name="q11" id="q11-4" value="4"><label for="q11-4">4</label>
+            <input type="radio" name="q11" id="q11-5" value="5"><label for="q11-5">5</label>
+          </div>
+        </div>
+
+        <div class="q" data-temp="phlegmatic">
+          <p>12. Tenho estabilidade emocional e demoro a ficar irritado(a).</p>
+          <div class="scale">
+            <input type="radio" name="q12" id="q12-1" value="1"><label for="q12-1">1</label>
+            <input type="radio" name="q12" id="q12-2" value="2"><label for="q12-2">2</label>
+            <input type="radio" name="q12" id="q12-3" value="3"><label for="q12-3">3</label>
+            <input type="radio" name="q12" id="q12-4" value="4"><label for="q12-4">4</label>
+            <input type="radio" name="q12" id="q12-5" value="5"><label for="q12-5">5</label>
+          </div>
+        </div>
+
+        <div class="q" data-temp="sanguine">
+          <p>13. Prefiro atividades dinâmicas e variar atividades no dia.</p>
+          <div class="scale">
+            <input type="radio" name="q13" id="q13-1" value="1"><label for="q13-1">1</label>
+            <input type="radio" name="q13" id="q13-2" value="2"><label for="q13-2">2</label>
+            <input type="radio" name="q13" id="q13-3" value="3"><label for="q13-3">3</label>
+            <input type="radio" name="q13" id="q13-4" value="4"><label for="q13-4">4</label>
+            <input type="radio" name="q13" id="q13-5" value="5"><label for="q13-5">5</label>
+          </div>
+        </div>
+
+        <div class="q" data-temp="choleric">
+          <p>14. Sou objetivo(a) e gosto de resultados mensuráveis.</p>
+          <div class="scale">
+            <input type="radio" name="q14" id="q14-1" value="1"><label for="q14-1">1</label>
+            <input type="radio" name="q14" id="q14-2" value="2"><label for="q14-2">2</label>
+            <input type="radio" name="q14" id="q14-3" value="3"><label for="q14-3">3</label>
+            <input type="radio" name="q14" id="q14-4" value="4"><label for="q14-4">4</label>
+            <input type="radio" name="q14" id="q14-5" value="5"><label for="q14-5">5</label>
+          </div>
+        </div>
+
+        <div class="q" data-temp="melancholic">
+          <p>15. Prefiro trabalhar com métodos comprovados, planejamento é essencial.</p>
+          <div class="scale">
+            <input type="radio" name="q15" id="q15-1" value="1"><label for="q15-1">1</label>
+            <input type="radio" name="q15" id="q15-2" value="2"><label for="q15-2">2</label>
+            <input type="radio" name="q15" id="q15-3" value="3"><label for="q15-3">3</label>
+            <input type="radio" name="q15" id="q15-4" value="4"><label for="q15-4">4</label>
+            <input type="radio" name="q15" id="q15-5" value="5"><label for="q15-5">5</label>
+          </div>
+        </div>
+
+        <div class="q" data-temp="phlegmatic">
+          <p>16. Sou cooperativo(a) em equipe e evito destaque pessoal.</p>
+          <div class="scale">
+            <input type="radio" name="q16" id="q16-1" value="1"><label for="q16-1">1</label>
+            <input type="radio" name="q16" id="q16-2" value="2"><label for="q16-2">2</label>
+            <input type="radio" name="q16" id="q16-3" value="3"><label for="q16-3">3</label>
+            <input type="radio" name="q16" id="q16-4" value="4"><label for="q16-4">4</label>
+            <input type="radio" name="q16" id="q16-5" value="5"><label for="q16-5">5</label>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-top:8px">
+          <input type="text" id="nome" placeholder="Seu nome (opcional)" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6e6ee">
+          <input type="email" id="email" placeholder="Email (opcional, p/ enviar resultado)" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6e6ee">
+        </div>
+
+        <div class="actions">
+          <button type="button" id="btnCalc">Ver resultado</button>
+          <button type="button" class="secondary" id="btnCSV">Baixar CSV</button>
+          <button type="button" class="secondary" id="btnReset">Resetar</button>
+        </div>
+
+        <div class="result card" id="result" style="display:none">
+          <h3 id="titleResult">Seu resultado</h3>
+          <div style="display:grid;gap:10px">
+            <div>
+              <strong id="dominant"></strong>
+              <p id="dominantDesc" style="margin:6px 0;color:var(--muted)"></p>
+            </div>
+            <div id="barsWrap"></div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <footer>Feito por você — personalize as perguntas e textos para combinar com o teste original.</footer>
+  </div>
+
+<script>
+(() => {
+  const form = document.getElementById('quizForm');
+  const btnCalc = document.getElementById('btnCalc');
+  const btnCSV = document.getElementById('btnCSV');
+  const btnReset = document.getElementById('btnReset');
+  const resultCard = document.getElementById('result');
+  const dominantEl = document.getElementById('dominant');
+  const dominantDesc = document.getElementById('dominantDesc');
+  const barsWrap = document.getElementById('barsWrap');
+
+  const tempInfo = {
+    sanguine: {label:'Sanguíneo', desc:'Entusiasta, sociável e criativo.'},
+    choleric: {label:'Colérico', desc:'Líder, decidido e orientado a resultados.'},
+    melancholic: {label:'Melancólico', desc:'Analítico, organizado e introspectivo.'},
+    phlegmatic: {label:'Fleumático', desc:'Calmo, cooperativo e estável.'}
+  };
+
+  function collectScores(){
+    const qs = Array.from(document.querySelectorAll('.q'));
+    const totals = {sanguine:0,choleric:0,melancholic:0,phlegmatic:0};
+    let answered = 0;
+    qs.forEach((q,i) => {
+      const temp = q.dataset.temp;
+      const name = 'q' + (i+1);
+      const val = form[name] ? form[name].value : '';
+      if(val){
+        totals[temp] += Number(val);
+        answered++;
+      }
+    });
+    return {totals,answered,questions:qs.length};
+  }
+
+  function showResult(){ 
+    const {totals,answered,questions} = collectScores();
+    if(answered < questions){
+      if(!confirm('Você não respondeu todas as perguntas. Prosseguir com as respondidas?')) return;
+    }
+    // normalize to percentages
+    const maxPerQ = 5;
+    const countsPerTemp = document.querySelectorAll('.q[data-temp]').length / 4; // approximate
+    // better: count how many questions mapped to each temp
+    const counts = {sanguine:0,choleric:0,melancholic:0,phlegmatic:0};
+    document.querySelectorAll('.q').forEach(q => counts[q.dataset.temp]++);
+    const perc = {};
+    Object.keys(totals).forEach(k=>{
+      const max = counts[k] * maxPerQ;
+      perc[k] = max ? Math.round((totals[k] / max) * 100) : 0;
+    });
+
+    // find dominant
+    const sorted = Object.keys(perc).sort((a,b)=>perc[b]-perc[a]);
+    const dominant = sorted[0];
+
+    // render
+    dominantEl.textContent = `${tempInfo[dominant].label} — ${perc[dominant]}%`;
+    dominantDesc.textContent = tempInfo[dominant].desc;
+    barsWrap.innerHTML = '';
+    Object.keys(perc).forEach(k=>{
+      const wrap = document.createElement('div');
+      wrap.className = 'bars';
+      const barOuter = document.createElement('div');
+      barOuter.className = 'bar';
+      const barInner = document.createElement('i');
+      barInner.style.width = perc[k] + '%';
+      barOuter.appendChild(barInner);
+      const label = document.createElement('div');
+      label.innerHTML = `<strong>${tempInfo[k].label}</strong> ${perc[k]}%`;
+      wrap.appendChild(barOuter);
+      wrap.appendChild(label);
+      barsWrap.appendChild(wrap);
+    });
+
+    resultCard.style.display = 'block';
+    // Optional: if email present, simulate sending (for real sending integrate API)
+    const email = document.getElementById('email').value.trim();
+    if(email){
+      // inform user how to integrate: NOTE - this does NOT send in this demo
+      const note = document.createElement('p');
+      note.style.marginTop = '8px';
+      note.style.color = '#444';
+      note.textContent = 'Observação: este demo não envia email automaticamente. Integre um endpoint (ex: Zapier, Make, ou seu backend) para enviar resultados por email.';
+      resultCard.appendChild(note);
+    }
+  }
+
+  btnCalc.addEventListener('click', showResult);
+
+  btnReset.addEventListener('click', ()=>{
+    if(confirm('Resetar respostas?')){
+      form.reset();
+      resultCard.style.display = 'none';
+      barsWrap.innerHTML = '';
+    }
+  });
+
+  btnCSV.addEventListener('click', ()=>{
+    // build CSV
+    const nome = document.getElementById('nome').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const rows = [];
+    rows.push(['nome','email']);
+    rows.push([nome,email]);
+    rows.push([]);
+    rows.push(['pergunta','temperamento','valor']);
+    document.querySelectorAll('.q').forEach((q,i)=>{
+      const name = 'q' + (i+1);
+      const val = form[name] ? form[name].value : '';
+      rows.push([`q${i+1}`, q.dataset.temp, val || '']);
+    });
+    const csv = rows.map(r => r.map(c => `"${(c||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = (nome ? nome.replace(/\s+/g,'_') : 'resultado') + '_temperamento.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+})();
+</script>
+</body>
+</html>
